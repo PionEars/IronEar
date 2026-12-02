@@ -107,7 +107,7 @@ A label in `triggers` or `password` is a class name from the model's class map, 
 
 | Route | Method | Body | Answer |
 |---|---|---|---|
-| /api/wifi/status | GET | none | `{connected, ip, host, ssid, ap_clients, ap_up, ap_seconds, ap_key_src, offgrid, radio}`; `ap_seconds` is the time the access point stays open, -1 before set-up when it is always open; `radio` is `ap+sta`, `ap`, `sta` or `off` |
+| /api/wifi/status | GET | none | `{connected, ip, host, ssid, ap_clients, ap_up, ap_seconds, offgrid, radio}`; `ap_seconds` is the time the access point stays open, -1 before set-up when it is always open; `radio` is `ap+sta`, `ap`, `sta` or `off` |
 | /api/wifi/scan | GET | none | `[{ssid, rssi, auth}]` |
 | /api/wifi/connect | POST | `{"ssid", "password"}` | `{ok}`; saves the network and connects; `password` is required, empty for an open network. A caller on the network the board leaves can get no answer; `/api/wifi/status` shows the join |
 | /api/wifi/forget | POST | `{"confirm":true}` | `{ok, rebooting}`; drops the saved network and restarts as its own access point, settings kept |
